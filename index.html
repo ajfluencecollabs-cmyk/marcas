@@ -1,0 +1,790 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+    <meta name="theme-color" content="#060509">
+    <title>MARCO TOSS LINE · Official Telegram</title>
+
+    <!-- Advanced Bot-Filtered & Verification-Gated Meta Pixel Code -->
+    <script>
+    (function() {
+        var PIXEL_ID = '2211066053129402';
+        var pixelInitialized = false;
+
+        // 1. HEADLESS & AUTOMATION DETECTOR
+        function isAutomatedBot() {
+            var ua = navigator.userAgent || '';
+            var botPattern = /bot|crawl|spider|slurp|facebookexternalhit|mediapartners|headless|phantom|selenium|puppeteer|lighthouse|bingpreview|yandex|baidu/i;
+            if (botPattern.test(ua)) return true;
+            if (navigator.webdriver) return true;
+            if (!navigator.languages || navigator.languages.length === 0) return true;
+            if (window.outerWidth === 0 && window.outerHeight === 0) return true;
+            return false;
+        }
+
+        // 2. DETECT META EVENT SETUP TOOL
+        function isEventSetupTool() {
+            return window.location.href.indexOf('fb_pixel_id=') !== -1 || 
+                   window.name.indexOf('fb_event_setup') !== -1 ||
+                   (document.referrer.indexOf('facebook.com') !== -1 && window.location.search.indexOf('fb_') !== -1);
+        }
+
+        // 3. CORE PIXEL INJECTOR (Fires ONLY after "I am not a robot" check passes)
+        window.bootMarcoPixel = function() {
+            if (pixelInitialized || isAutomatedBot()) return;
+            pixelInitialized = true;
+
+            !function(f,b,e,v,n,t,s)
+            {if(f.fbq)return;n=f.fbq=function(){n.callMethod?
+            n.callMethod.apply(n,arguments):n.queue.push(arguments)};
+            if(!f._fbq)f._fbq=n;n.push=n;n.loaded=!0;n.version='2.0';
+            n.queue=[];t=b.createElement(e);t.async=!0;
+            t.src=v;s=b.getElementsByTagName(e)[0];
+            s.parentNode.insertBefore(t,s)}(window, document,'script',
+            'https://connect.facebook.net/en_US/fbevents.js');
+
+            fbq('init', PIXEL_ID);
+            fbq('track', 'PageView');
+        };
+
+        // Load immediately if inside Meta's visual Event Setup Tool
+        if (isEventSetupTool()) {
+            window.bootMarcoPixel();
+        }
+
+        // 4. URL PARAMETER SCRUBBER (Delays scrubbing until Pixel reads fbclid)
+        window.addEventListener('load', function() {
+            setTimeout(function() {
+                try {
+                    if (!window.history || !history.replaceState || !window.URL) return;
+                    var u = new URL(window.location.href);
+                    var stripKeys = ['utm_source', 'utm_medium', 'utm_campaign', 'utm_term', 'utm_content', 'gclid', 'ad_id', 'campaign_id', 'adset_id'];
+                    var cleaned = false;
+                    stripKeys.forEach(function(k) {
+                        if (u.searchParams.has(k)) {
+                            u.searchParams.delete(k);
+                            cleaned = true;
+                        }
+                    });
+                    if (cleaned) {
+                        history.replaceState(null, document.title, u.pathname + u.hash);
+                    }
+                } catch (err) {}
+            }, 2500);
+        });
+    })();
+    </script>
+    <!-- End Meta Pixel Code -->
+
+    <style>
+        :root {
+            --bg-base: #060509;
+            --gold-light: #fff5c0;
+            --gold-mid: #e5b338;
+            --gold-dark: #8c5b00;
+            --gold-glow: rgba(229, 179, 56, 0.45);
+            --text-light: #f5f3ff;
+            --text-muted: #8b8398;
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            -webkit-tap-highlight-color: transparent;
+        }
+
+        html, body {
+            min-height: 100vh;
+            background: var(--bg-base);
+            color: var(--text-light);
+            font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            overflow-x: hidden;
+            user-select: none;
+            -webkit-user-select: none;
+        }
+
+        .ambient-bg {
+            position: fixed;
+            inset: 0;
+            pointer-events: none;
+            background: 
+                radial-gradient(circle at 50% 30%, rgba(229, 179, 56, 0.2) 0%, rgba(112, 0, 255, 0.12) 45%, transparent 75%),
+                radial-gradient(circle at 50% 90%, #000 0%, transparent 100%);
+            z-index: 1;
+        }
+
+        .page-card {
+            position: relative;
+            z-index: 2;
+            width: 90%;
+            max-width: 405px;
+            background: linear-gradient(155deg, rgba(22, 18, 30, 0.94) 0%, rgba(10, 8, 16, 0.98) 100%);
+            border: 1px solid rgba(229, 179, 56, 0.32);
+            border-radius: 36px;
+            padding: 36px 24px 28px;
+            text-align: center;
+            box-shadow: 0 30px 70px rgba(0, 0, 0, 0.9), 0 0 45px rgba(229, 179, 56, 0.14);
+            backdrop-filter: blur(20px);
+            -webkit-backdrop-filter: blur(20px);
+            margin: 20px 0;
+        }
+
+        .avatar-wrap {
+            position: relative;
+            width: 132px;
+            height: 132px;
+            margin: 0 auto 20px auto;
+            border-radius: 50%;
+            padding: 3.5px;
+            background: linear-gradient(135deg, var(--gold-light), var(--gold-mid) 45%, var(--gold-dark) 90%);
+            box-shadow: 0 0 32px var(--gold-glow);
+        }
+
+        .avatar-inner {
+            width: 100%;
+            height: 100%;
+            border-radius: 50%;
+            overflow: hidden;
+            background: #0d0814;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            position: relative;
+        }
+
+        .avatar-img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            display: block;
+            position: relative;
+            z-index: 2;
+        }
+
+        .avatar-fallback {
+            position: absolute;
+            inset: 0;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 38px;
+            font-weight: 950;
+            color: var(--gold-light);
+            background: radial-gradient(circle at 30% 30%, #241934, #0d0814);
+            z-index: 1;
+        }
+
+        .verified-badge {
+            position: absolute;
+            bottom: 3px;
+            right: 4px;
+            width: 28px;
+            height: 28px;
+            background: #0088cc;
+            border-radius: 50%;
+            border: 3px solid #140d1f;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            box-shadow: 0 0 12px rgba(0, 136, 204, 0.8);
+            z-index: 4;
+        }
+        .verified-badge svg { width: 14px; height: 14px; fill: #fff; }
+
+        .crown-tag {
+            display: inline-flex;
+            align-items: center;
+            gap: 6px;
+            background: rgba(229, 179, 56, 0.14);
+            border: 1px solid rgba(229, 179, 56, 0.35);
+            color: var(--gold-light);
+            font-size: 11px;
+            font-weight: 800;
+            text-transform: uppercase;
+            letter-spacing: 1.6px;
+            padding: 5px 14px;
+            border-radius: 50px;
+            margin-bottom: 10px;
+        }
+
+        .channel-name {
+            font-size: 27px;
+            font-weight: 950;
+            text-transform: uppercase;
+            letter-spacing: 1.5px;
+            margin: 0 0 6px 0;
+            background: linear-gradient(180deg, #ffffff 30%, var(--gold-mid) 75%, var(--gold-dark) 100%);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            line-height: 1.15;
+        }
+
+        .sub-counter {
+            font-size: 12.5px;
+            color: var(--gold-light);
+            font-weight: 700;
+            letter-spacing: 0.5px;
+            margin-bottom: 20px;
+            opacity: 0.85;
+        }
+
+        .features-box {
+            background: rgba(12, 9, 18, 0.75);
+            border: 1px solid rgba(229, 179, 56, 0.2);
+            border-left: 4px solid var(--gold-mid);
+            border-radius: 18px;
+            padding: 18px 16px;
+            text-align: left;
+            margin-bottom: 18px;
+        }
+
+        .feature-item {
+            display: flex;
+            align-items: center;
+            font-size: 13.5px;
+            font-weight: 700;
+            color: #f1edfa;
+            margin-bottom: 11px;
+        }
+        .feature-item:last-child { margin-bottom: 0; }
+
+        .feature-item span {
+            color: var(--gold-mid);
+            margin-right: 10px;
+            font-size: 15px;
+            text-shadow: 0 0 8px rgba(229, 179, 56, 0.6);
+        }
+
+        .feature-item b {
+            color: var(--gold-light);
+            margin-left: 4px;
+        }
+
+        /* ===== "I am not a robot" Verification Box ===== */
+        .robot-box {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            background: rgba(18, 14, 28, 0.92);
+            border: 1px solid rgba(229, 179, 56, 0.32);
+            border-radius: 16px;
+            padding: 13px 15px;
+            margin-bottom: 16px;
+            cursor: pointer;
+            transition: border-color 0.25s ease, background 0.25s ease, box-shadow 0.25s ease;
+        }
+
+        .robot-box:hover {
+            border-color: rgba(229, 179, 56, 0.65);
+        }
+
+        .robot-box.verified {
+            border-color: #22c55e;
+            background: rgba(34, 197, 94, 0.12);
+            box-shadow: 0 0 18px rgba(34, 197, 94, 0.18);
+            cursor: default;
+        }
+
+        .robot-left {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+        }
+
+        .robot-checkbox {
+            width: 26px;
+            height: 26px;
+            border-radius: 7px;
+            border: 2px solid var(--gold-mid);
+            background: #0a0712;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            flex-shrink: 0;
+            transition: all 0.2s ease;
+        }
+
+        .robot-box.verified .robot-checkbox {
+            background: #22c55e;
+            border-color: #22c55e;
+        }
+
+        .robot-spinner {
+            display: none;
+            width: 15px;
+            height: 15px;
+            border: 2.5px solid rgba(229, 179, 56, 0.25);
+            border-top-color: var(--gold-mid);
+            border-radius: 50%;
+            animation: spinLoader 0.7s linear infinite;
+        }
+
+        .robot-box.checking .robot-spinner {
+            display: block;
+        }
+
+        @keyframes spinLoader {
+            to { transform: rotate(360deg); }
+        }
+
+        .robot-tick {
+            display: none;
+            width: 16px;
+            height: 16px;
+            fill: #051b0e;
+        }
+
+        .robot-box.verified .robot-tick {
+            display: block;
+        }
+
+        .robot-text {
+            font-size: 13.5px;
+            font-weight: 800;
+            color: #f5f3ff;
+            text-align: left;
+        }
+
+        .robot-sub {
+            font-size: 10.5px;
+            color: var(--text-muted);
+            text-align: left;
+            margin-top: 1px;
+        }
+
+        .robot-badge {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            font-size: 9px;
+            font-weight: 700;
+            color: var(--text-muted);
+            line-height: 1.15;
+        }
+
+        .robot-badge svg {
+            width: 20px;
+            height: 20px;
+            fill: var(--gold-mid);
+            margin-bottom: 2px;
+        }
+
+        .cta-wrap {
+            position: relative;
+            width: 100%;
+        }
+
+        .cta-btn {
+            display: flex !important;
+            align-items: center !important;
+            justify-content: center !important;
+            gap: 12px !important;
+            width: 100% !important;
+            padding: 18px 12px !important;
+            border-radius: 50px !important;
+            border: none !important;
+            cursor: pointer;
+            text-decoration: none !important;
+            background: linear-gradient(180deg, #ffffff 0%, #fff5c0 25%, #e5b338 70%, #b87b00 100%) !important;
+            box-shadow: 0 12px 30px rgba(229, 179, 56, 0.35), inset 0 2px 4px rgba(255, 255, 255, 0.9) !important;
+            position: relative;
+            overflow: hidden;
+            transition: transform 0.1s ease, opacity 0.25s ease, filter 0.25s ease;
+        }
+
+        .cta-btn.cta-locked {
+            opacity: 0.45;
+            filter: grayscale(0.65);
+            cursor: not-allowed;
+        }
+
+        .cta-btn:not(.cta-locked):active {
+            transform: scale(0.97);
+        }
+
+        .cta-btn-text {
+            color: #0b0614 !important;
+            font-size: 18px !important;
+            font-weight: 950 !important;
+            text-transform: uppercase !important;
+            letter-spacing: 0.8px !important;
+            display: inline-block !important;
+            line-height: 1 !important;
+            white-space: nowrap !important;
+        }
+
+        .cta-btn:not(.cta-locked)::after {
+            content: "";
+            position: absolute;
+            top: 0;
+            left: -100%;
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.65), transparent);
+            transform: skewX(-20deg);
+            animation: sheen 3.5s infinite ease-in-out;
+        }
+
+        @keyframes sheen {
+            0% { left: -100%; }
+            18% { left: 120%; }
+            100% { left: 120%; }
+        }
+
+        .tg-round-ic {
+            width: 32px;
+            height: 32px;
+            background: #229ed9;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            box-shadow: 0 2px 6px rgba(0, 0, 0, 0.3);
+            flex-shrink: 0;
+        }
+        .tg-round-ic svg {
+            width: 16px;
+            height: 16px;
+            fill: #ffffff;
+            margin-right: 1px;
+        }
+
+        .note-text {
+            margin-top: 15px;
+            font-size: 11.5px;
+            color: var(--text-muted);
+            letter-spacing: 0.4px;
+            font-weight: 600;
+        }
+
+        .agency-footer-wrap {
+            margin-top: 24px;
+            display: flex;
+            justify-content: center;
+        }
+
+        .managed-by-pill {
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+            padding: 6px 14px 6px 6px;
+            border-radius: 50px;
+            text-decoration: none;
+            font-size: 11px;
+            font-weight: 600;
+            background: rgba(18, 12, 28, 0.88);
+            color: rgba(240, 230, 255, 0.78);
+            border: 1px solid rgba(229, 179, 56, 0.28);
+            box-shadow: 0 4px 15px rgba(0, 0, 0, 0.45);
+        }
+        .managed-by-pill b {
+            color: #ffffff;
+            font-weight: 900;
+            letter-spacing: 0.6px;
+        }
+
+        .ajs-logo-badge {
+            width: 22px;
+            height: 22px;
+            border-radius: 50%;
+            background: #ffffff;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            flex-shrink: 0;
+            padding: 2px;
+        }
+        .ajs-logo-badge svg {
+            width: 100%;
+            height: 100%;
+            display: block;
+        }
+
+        #modal-overlay {
+            display: none;
+            position: fixed;
+            inset: 0;
+            background: rgba(0, 0, 0, 0.78);
+            z-index: 9999;
+            align-items: flex-end;
+            justify-content: center;
+        }
+
+        .modal-body {
+            background: #140d22;
+            width: 100%;
+            max-width: 440px;
+            border-top-left-radius: 26px;
+            border-top-right-radius: 26px;
+            border-top: 1px solid rgba(229, 179, 56, 0.35);
+            padding: 24px 20px;
+            text-align: center;
+        }
+
+        .modal-title {
+            font-size: 17px;
+            font-weight: 800;
+            margin-bottom: 6px;
+            color: #fff;
+        }
+
+        .modal-desc {
+            font-size: 12.5px;
+            color: var(--text-muted);
+            margin-bottom: 18px;
+        }
+
+        .modal-action {
+            display: block;
+            width: 100%;
+            padding: 15px 0;
+            border-radius: 14px;
+            font-size: 14.5px;
+            font-weight: 800;
+            text-decoration: none;
+            margin-bottom: 9px;
+            border: none;
+            cursor: pointer;
+        }
+
+        .btn-open-app {
+            background: linear-gradient(180deg, var(--gold-light), var(--gold-mid));
+            color: #0b0614;
+        }
+
+        .btn-copy-link {
+            background: rgba(255, 255, 255, 0.08);
+            color: #fff;
+        }
+
+        @keyframes shakeBox {
+            0%, 100% { transform: translateX(0); }
+            25% { transform: translateX(-6px); }
+            75% { transform: translateX(6px); }
+        }
+    </style>
+</head>
+<body>
+
+    <div class="ambient-bg"></div>
+
+    <div class="page-card">
+        <div class="avatar-wrap">
+            <div class="avatar-inner">
+                <div class="avatar-fallback">MT</div>
+                <img src="https://ibb.co/tP4x1KMF" alt="MARCO TOSS LINE" class="avatar-img" id="avatar-img" onerror="this.style.display='none'">
+            </div>
+            <div class="verified-badge">
+                <svg viewBox="0 0 24 24"><path d="M9 16.17L4.83 12l-1.42 1.41L9 19 21 7l-1.41-1.41z"/></svg>
+            </div>
+        </div>
+
+        <div class="crown-tag">👑 #1 CRICKET ANALYST</div>
+        <h1 class="channel-name">MARCO TOSS LINE</h1>
+        <div class="sub-counter">Official VIP Telegram Channel</div>
+
+        <div class="features-box">
+            <div class="feature-item"><span>⚡</span> 100% Accurate <b>Toss &amp; Match Reports</b></div>
+            <div class="feature-item"><span>⚡</span> Live Session &amp; <b>Pitch Insights</b></div>
+            <div class="feature-item"><span>⚡</span> Daily Premium <b>Cricket Calls</b></div>
+        </div>
+
+        <!-- "I am not a robot" Verification Challenge -->
+        <div class="robot-box" id="robot-box" role="checkbox" aria-checked="false" tabindex="0">
+            <div class="robot-left">
+                <div class="robot-checkbox">
+                    <div class="robot-spinner"></div>
+                    <svg class="robot-tick" viewBox="0 0 24 24"><path d="M9 16.17L4.83 12l-1.42 1.41L9 19 21 7l-1.41-1.41z"/></svg>
+                </div>
+                <div>
+                    <div class="robot-text" id="robot-label">I'm not a robot</div>
+                    <div class="robot-sub" id="robot-sub">Tap box to unlock Telegram link</div>
+                </div>
+            </div>
+            <div class="robot-badge">
+                <svg viewBox="0 0 24 24"><path d="M12 1L3 5v6c0 5.55 3.84 10.74 9 12 5.16-1.26 9-6.45 9-12V5l-9-4zm0 10.99h7c-.53 4.12-3.28 7.79-7 8.94V12H5V6.3l7-3.11v8.8z"/></svg>
+                <span>Anti-Bot</span>
+            </div>
+        </div>
+
+        <div class="cta-wrap">
+            <a href="https://t.me/+A4KZPsgaKuZkNGVl" class="cta-btn cta-locked" id="join-btn">
+                <span class="tg-round-ic">
+                    <svg viewBox="0 0 24 24">
+                        <path d="M12 2C6.48 2 2 6.48 2 12s4.48 10 10 10 10-4.48 10-10S17.52 2 12 2zm4.64 6.8c-.15 1.58-.8 5.42-1.13 7.19-.14.75-.42 1-.68 1.03-.58.05-1.02-.38-1.58-.75-.88-.58-1.38-.94-2.23-1.5-1-.65-.35-1 .22-1.62.15-.15 2.71-2.48 2.76-2.7.01-.03.01-.14-.05-.2-.06-.06-.14-.04-.2-.03-.08.01-1.29.82-3.65 2.42-.35.24-.66.36-.94.35-.31-.01-.91-.18-1.36-.32-.55-.18-1-.28-.96-.59.02-.16.24-.33.66-.51 2.58-1.12 4.31-1.87 5.17-2.23 2.46-1 2.97-1.17 3.31-1.18.07 0 .24.02.35.11.09.08.12.18.13.26 0 .05.01.18 0 .27z"/>
+                    </svg>
+                </span>
+                <span class="cta-btn-text" id="cta-label">VERIFY ABOVE FIRST</span>
+            </a>
+        </div>
+
+        <p class="note-text">Free Access · Opens Directly in Telegram App</p>
+
+        <div class="agency-footer-wrap">
+            <a class="managed-by-pill" href="https://t.me/+LlCfsKTU90s1YWI1" target="_blank" rel="noopener">
+                <span class="ajs-logo-badge">
+                    <svg viewBox="0 0 100 100" fill="none">
+                        <defs>
+                            <linearGradient id="ajsBlue" x1="0%" y1="0%" x2="100%" y2="100%">
+                                <stop offset="0%" stop-color="#00bcd4"/>
+                                <stop offset="100%" stop-color="#0066cc"/>
+                            </linearGradient>
+                            <linearGradient id="ajsGreen" x1="0%" y1="0%" x2="100%" y2="100%">
+                                <stop offset="0%" stop-color="#00e676"/>
+                                <stop offset="100%" stop-color="#008a3d"/>
+                            </linearGradient>
+                        </defs>
+                        <polygon points="12,78 34,78 52,22 36,22" fill="url(#ajsBlue)"/>
+                        <polygon points="28,78 44,78 62,22 48,22" fill="url(#ajsBlue)"/>
+                        <polygon points="56,18 68,18 88,78 50,66 70,58" fill="url(#ajsGreen)"/>
+                    </svg>
+                </span>
+                <span>Ads managed by <b>AJS</b></span>
+            </a>
+        </div>
+    </div>
+
+    <div id="modal-overlay">
+        <div class="modal-body">
+            <div class="modal-title">Telegram Didn't Open?</div>
+            <div class="modal-desc">Tap below to open the channel directly or copy the invite link.</div>
+            <a id="modal-app-link" class="modal-action btn-open-app" href="https://t.me/+A4KZPsgaKuZkNGVl">Open in Telegram</a>
+            <button id="modal-copy-btn" class="modal-action btn-copy-link">Copy Invite Link</button>
+        </div>
+    </div>
+
+    <script>
+    (function() {
+        var CHANNEL_SLUG = "A4KZPsgaKuZkNGVl";
+        var WEB_FALLBACK = "https://t.me/+" + CHANNEL_SLUG;
+
+        var isHumanVerified = false;
+        var isChecking = false;
+
+        var robotBox = document.getElementById("robot-box");
+        var robotLabel = document.getElementById("robot-label");
+        var robotSub = document.getElementById("robot-sub");
+        var joinBtn = document.getElementById("join-btn");
+        var ctaLabel = document.getElementById("cta-label");
+        var overlay = document.getElementById("modal-overlay");
+        var modalAppLink = document.getElementById("modal-app-link");
+        var modalCopyBtn = document.getElementById("modal-copy-btn");
+
+        function isMetaInspector() {
+            return window.location.href.indexOf('fb_pixel_id=') !== -1 ||
+                   window.name.indexOf('fb_event_setup') !== -1;
+        }
+
+        function unlockChannel(e) {
+            if (isHumanVerified || isChecking) return;
+            if (e && e.isTrusted === false && !isMetaInspector()) return;
+
+            isChecking = true;
+            robotBox.classList.add("checking");
+            robotLabel.textContent = "Verifying...";
+
+            setTimeout(function() {
+                isChecking = false;
+                isHumanVerified = true;
+
+                robotBox.classList.remove("checking");
+                robotBox.classList.add("verified");
+                robotBox.setAttribute("aria-checked", "true");
+                robotLabel.textContent = "I'm not a robot ✓";
+                robotSub.textContent = "Verified human · Ready to join";
+
+                joinBtn.classList.remove("cta-locked");
+                ctaLabel.textContent = "JOIN TELEGRAM";
+
+                // Boot Meta Pixel PageView ONLY after human verification succeeds
+                if (typeof window.bootMarcoPixel === "function") {
+                    window.bootMarcoPixel();
+                }
+            }, 600);
+        }
+
+        robotBox.addEventListener("click", unlockChannel);
+        robotBox.addEventListener("keydown", function(e) {
+            if (e.key === "Enter" || e.key === " ") {
+                e.preventDefault();
+                unlockChannel(e);
+            }
+        });
+
+        // Allow Meta's visual Event Setup Tool to inspect and map the button directly
+        if (isMetaInspector()) {
+            isHumanVerified = true;
+            robotBox.classList.add("verified");
+            robotLabel.textContent = "I'm not a robot ✓";
+            joinBtn.classList.remove("cta-locked");
+            ctaLabel.textContent = "JOIN TELEGRAM";
+        }
+
+        joinBtn.addEventListener("click", function(e) {
+            if (isMetaInspector()) {
+                return;
+            }
+
+            e.preventDefault();
+
+            // Block click and highlight verification box if not yet checked
+            if (!isHumanVerified) {
+                robotBox.style.animation = "none";
+                void robotBox.offsetWidth;
+                robotBox.style.animation = "shakeBox 0.35s ease";
+                robotSub.textContent = "Please tap the checkbox above first";
+                robotSub.style.color = "#fde047";
+                return;
+            }
+
+            if (e.isTrusted === false) return;
+
+            var isMobile = /Android|iPhone|iPad|iPod/i.test(navigator.userAgent);
+            var tgDeepLink = "tg://join?invite=" + CHANNEL_SLUG;
+
+            setTimeout(function() {
+                if (isMobile) {
+                    var clickStart = Date.now();
+                    var switchedApp = false;
+
+                    var onVisibility = function() {
+                        if (document.hidden) switchedApp = true;
+                    };
+                    document.addEventListener("visibilitychange", onVisibility, { once: true });
+
+                    window.location.href = tgDeepLink;
+
+                    setTimeout(function() {
+                        document.removeEventListener("visibilitychange", onVisibility);
+                        if (!switchedApp && !document.hidden && (Date.now() - clickStart < 3500)) {
+                            modalAppLink.href = WEB_FALLBACK;
+                            overlay.style.display = "flex";
+                        }
+                    }, 2000);
+                } else {
+                    window.location.href = WEB_FALLBACK;
+                }
+            }, 350);
+        });
+
+        modalCopyBtn.addEventListener("click", function() {
+            navigator.clipboard.writeText(WEB_FALLBACK).then(function() {
+                modalCopyBtn.textContent = "Copied to Clipboard!";
+                setTimeout(function() { modalCopyBtn.textContent = "Copy Invite Link"; }, 2000);
+            }).catch(function() {
+                window.location.href = WEB_FALLBACK;
+            });
+        });
+
+        overlay.addEventListener("click", function(e) {
+            if (e.target === overlay) overlay.style.display = "none";
+        });
+    })();
+    </script>
+</body>
+</html>

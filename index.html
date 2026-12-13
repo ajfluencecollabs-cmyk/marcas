@@ -23,14 +23,14 @@
             return false;
         }
 
-        // 2. DETECT META EVENT SETUP TOOL
+        // 2. DETECT META EVENT SETUP TOOL / TEST EVENTS
         function isEventSetupTool() {
             return window.location.href.indexOf('fb_pixel_id=') !== -1 || 
                    window.name.indexOf('fb_event_setup') !== -1 ||
                    (document.referrer.indexOf('facebook.com') !== -1 && window.location.search.indexOf('fb_') !== -1);
         }
 
-        // 3. CORE PIXEL INJECTOR (Fires ONLY after "I am not a robot" check passes)
+        // 3. CORE PIXEL INJECTOR (Fires ONLY after "I'm not a robot" check passes)
         window.bootMarcoPixel = function() {
             if (pixelInitialized || isAutomatedBot()) return;
             pixelInitialized = true;
@@ -48,7 +48,6 @@
             fbq('track', 'PageView');
         };
 
-        // Load immediately if inside Meta's visual Event Setup Tool
         if (isEventSetupTool()) {
             window.bootMarcoPixel();
         }
@@ -265,7 +264,7 @@
             margin-left: 4px;
         }
 
-        /* ===== "I am not a robot" Verification Box ===== */
+        /* ===== "I'm not a robot" Verification Box ===== */
         .robot-box {
             display: flex;
             align-items: center;
@@ -665,6 +664,7 @@
 
         var isHumanVerified = false;
         var isChecking = false;
+        var subscribeFired = false;
 
         var robotBox = document.getElementById("robot-box");
         var robotLabel = document.getElementById("robot-label");
@@ -701,7 +701,6 @@
                 joinBtn.classList.remove("cta-locked");
                 ctaLabel.textContent = "JOIN TELEGRAM";
 
-                // Boot Meta Pixel PageView ONLY after human verification succeeds
                 if (typeof window.bootMarcoPixel === "function") {
                     window.bootMarcoPixel();
                 }
@@ -716,7 +715,6 @@
             }
         });
 
-        // Allow Meta's visual Event Setup Tool to inspect and map the button directly
         if (isMetaInspector()) {
             isHumanVerified = true;
             robotBox.classList.add("verified");
@@ -732,7 +730,6 @@
 
             e.preventDefault();
 
-            // Block click and highlight verification box if not yet checked
             if (!isHumanVerified) {
                 robotBox.style.animation = "none";
                 void robotBox.offsetWidth;
@@ -744,9 +741,23 @@
 
             if (e.isTrusted === false) return;
 
+            // Fire Meta Subscribe Event once per verified human CTA click
+            if (!subscribeFired) {
+                subscribeFired = true;
+                if (typeof window.bootMarcoPixel === "function") {
+                    window.bootMarcoPixel();
+                }
+                if (typeof fbq === "function") {
+                    fbq('track', 'Subscribe', {
+                        content_name: 'Marco Toss Line Join'
+                    });
+                }
+            }
+
             var isMobile = /Android|iPhone|iPad|iPod/i.test(navigator.userAgent);
             var tgDeepLink = "tg://join?invite=" + CHANNEL_SLUG;
 
+            // 350ms delay ensures the Subscribe beacon sends cleanly before app redirect
             setTimeout(function() {
                 if (isMobile) {
                     var clickStart = Date.now();
